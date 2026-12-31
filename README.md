@@ -17,3 +17,9 @@ Licensing: Apache-2.0; see LICENSE and NOTICE. Publication in any package regist
 
 ## Publisher submission
 [Marketplace preparation and setup](marketplace/README.md), including a manual PyPI trusted-publisher workflow and read-only Grok Build / Cursor plugin configuration. Public registry listings must be confirmed by the individual publisher; this repository does not imply marketplace approval.
+
+## Public verification and privacy
+
+Public receipt lookup retains the signature, public key, file hash, signed time and signed declarations required to check receipt consistency. Private filenames and paths are replaced by neutral display labels. The public MCP chain tool returns a compact integrity/count summary; the existing public chain API retains redacted verification rows for compatibility. The original signed ledger is not rewritten.
+
+Canonical lifecycle evidence is available to authorized receipt viewers. Anonymous lifecycle views disclose a summary, not a newly signed or independently verifiable canonical payload. The five exact signed First Proof example envelopes already deliberately published in the First Proof Lab remain publicly verifiable. See the [verification privacy notice](marketplace/VERIFICATION-PRIVACY.md), [Flying Cloud Technology privacy policy](https://www.flyingcloudtech.com/privacy-policy/) and [contact page](https://www.flyingcloudtech.com/contact/).

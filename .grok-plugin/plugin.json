@@ -1,0 +1,16 @@
+{
+  "name": "fct-forgeproof",
+  "description": "Look up ForgeProof public receipts and check a compact integrity summary with two read-only MCP tools.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Flying Cloud Technology"
+  },
+  "homepage": "https://forgeproof.flyingcloudtech.com/",
+  "repository": "https://github.com/FlyingCloudTech/fct-forgeproof-distribution",
+  "license": "Apache-2.0",
+  "keywords": [
+    "forgeproof",
+    "fct-forgeproof"
+  ],
+  "mcpServers": "./mcp.json"
+}
