@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import json
+import os
+import subprocess
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -28,13 +30,26 @@ def retrieve(url, limit=250000):
     return value
 
 
+def read_api(path):
+    # The Actions runner's shared unauthenticated quota may be exhausted.
+    # gh uses the job's scoped, read-only GitHub token only for the GitHub API.
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        if not os.environ.get("GH_TOKEN"):
+            raise RuntimeError("read-only GitHub Actions token required")
+        response = subprocess.check_output(["gh", "api", "repos/" + REPO + path], timeout=30)
+        if len(response) > 250000:
+            raise ValueError("unexpected API response size")
+        return json.loads(response)
+    return json.loads(retrieve(API + path))
+
+
 def fetch(group, target):
-    release = json.loads(retrieve(API + "/releases/tags/" + TAG))
+    release = read_api("/releases/tags/" + TAG)
     if release["draft"] or release["prerelease"] or release["tag_name"] != TAG:
         raise ValueError("not the accepted public release")
     if {x["name"]: x["digest"] for x in release["assets"]} != {name: "sha256:" + digest for name, digest in ASSETS.items()}:
         raise ValueError("GitHub release digests differ")
-    if json.loads(retrieve(API + "/git/ref/tags/" + TAG))["object"]["sha"] != REVISION:
+    if read_api("/git/ref/tags/" + TAG)["object"]["sha"] != REVISION:
         raise ValueError("tag revision differs")
     target.mkdir(parents=True, exist_ok=False)
     for name in GROUPS[group]:
