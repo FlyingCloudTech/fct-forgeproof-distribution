@@ -1,0 +1,53 @@
+name: Publish verified v1.0.0 Python artifacts to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish exact v1.0.0 release only after PyPI trusted publisher enrollment"
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: fct-forgeproof-pypi-v1
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'FlyingCloudTech/fct-forgeproof-distribution' && github.ref == 'refs/heads/main' && github.actor == 'bxrist'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Fetch and verify exact public Python assets
+        run: python3 marketplace/fetch-release.py python dist
+      - name: Check wheel and source archive names
+        run: |
+          set -eu
+          test "$(find dist -maxdepth 1 -type f | wc -l)" -eq 2
+          test -f dist/fct_forgeproof-1.0.0-py3-none-any.whl
+          test -f dist/fct_forgeproof-1.0.0.tar.gz
+  publish:
+    if: github.repository == 'FlyingCloudTech/fct-forgeproof-distribution' && github.ref == 'refs/heads/main' && github.actor == 'bxrist' && inputs.publish == true
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: pypi
+      url: https://pypi.org/project/fct-forgeproof/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Re-fetch and verify exact previously released Python assets
+        run: python3 marketplace/fetch-release.py python dist
+      - name: Publish with PyPI trusted publishing and publish attestations
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: dist/
+          attestations: true

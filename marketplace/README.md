@@ -1,0 +1,34 @@
+# Publisher setup for FCT-ForgeProof
+
+The accepted release and official MCP Registry entry are live; this directory prepares third-party publisher submission without making claims about listings that have not been approved. No credentials or paid services are required to run the read-only preflight.
+
+## PyPI
+- [Sign in and add a pending Trusted Publisher](https://pypi.org/manage/account/publishing/).
+- Project name: `fct-forgeproof`
+- Owner: `FlyingCloudTech`
+- Repository: `fct-forgeproof-distribution`
+- Workflow filename: `publish-pypi.yml`
+- Environment: `pypi`
+
+Run the manual workflow with `publish=false` to verify the two pinned release assets; only after enrollment run with `publish=true`. The official PyPI action emits publishing attestations, not build provenance. Before claiming success, read back both file digests from PyPI.
+
+## npm
+Download the accepted public tarball using `python3 marketplace/fetch-release.py node npm-release`. Authenticate as an authorized publisher for `@flyingcloudtech`, and use the verified tarball for the initial public publish:
+```sh
+npm login --registry=https://registry.npmjs.org
+npm whoami --registry=https://registry.npmjs.org
+npm publish npm-release/flyingcloudtech-forgeproof-1.0.0.tgz --access public --registry=https://registry.npmjs.org
+```
+The owner must have scope rights and complete npm 2FA. No credentials are committed. After initial publication, configure trusted publishing for subsequent versions if desired. Read back registry version and tarball digest before claiming completion.
+
+## Hugging Face
+Create a **public Static** Space named `fct-forgeproof` in an owner-authorized namespace. Use Apache-2.0 and upload only the existing files in [space/](../space/), including README, index.html, LICENSE and NOTICE. Static requires no paid compute. Verify the public running Space and the known proof record.
+
+## Grok Build / Cursor
+The public root [plugin manifest](../.cursor-plugin/plugin.json) and [MCP configuration](../mcp.json) contain only the live read-only remote MCP server. No credentials, commands, hooks or automatic actions. Submit the public repository URL at [Marketplace publish](https://cursor.com/marketplace/publish) after signing in and reviewing publisher terms. Manually test installation in a compatible client before submitting; listing is subject to review.
+
+## ChatGPT / Claude
+Use the existing remote endpoint `https://forgeproof.flyingcloudtech.com/mcp`, title FCT-ForgeProof, website and public repository above. Describe receipt lookup separately from cryptographic audit; do not promise truth of model identity or geography. Complete verified developer identity/domain, app review and required metadata in the respective publisher portals. Claude directory submission requires an already-eligible paid plan; do not buy an upgrade for this release. Direct configuration remains available while external review is pending.
+
+## GitHub Actions Marketplace
+The existing public verification Action is installable from its release/tag. Its separate Marketplace listing requires the owner to authorize Marketplace terms and complete the listing via the authenticated GitHub release form. Do not duplicate the existing release merely to imply a listing.
