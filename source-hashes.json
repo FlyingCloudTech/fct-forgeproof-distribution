@@ -1,0 +1,32 @@
+{
+  "acceptedRevision": "15e522c4655854cc37f9c5e6406f5030962e3b57",
+  "sourceArtifacts": {
+    "LICENSE": "1d3f9be3e1176d08491bd80a07c35c3f6cd2870a90889b57949b5a04f4bf42ea",
+    "NOTICE": "4bbe4f5231e6d57052a323a1f67a14c07cfb362d83fb57deff021cacf1b076de",
+    "client/public/first-proof.html": "2b7827f0f75177043857ea7c3a6074534245da1de26f718e65095c113f9e7282",
+    "distribution/README.md": "21a279743ad0139f9f09260effd88af478cf8ee710d06c094782567067edda8e",
+    "distribution/clients/README.md": "73b058977a137b9dc002e3f82a17a06c039d24b97e7eaf898f28a7212297686b",
+    "distribution/clients/claude.json": "b392b996d87090602ddf6e2abc5628d8c012df12acb88d3ba907b33fa153bf4c",
+    "distribution/clients/codex.toml": "8fb816d3b751184994bb573961d141ece93c28f74a39adc02ec02bfb999c59f8",
+    "distribution/clients/cursor.json": "db8514c52a7de8d3aeb0ce3e20e8fdd234785610c4e62ab1929fc062d8abfa92",
+    "distribution/clients/skills/fct-forgeproof/SKILL.md": "bef38a129371d06d713319d446fff447ec22a3f3a7fa468c25bbc38912bceb62",
+    "distribution/clients/vscode.json": "dac3388c7cd44ca728dab5566cbcf6742729ab2f857ba2fd4c1cb51afec6c173",
+    "distribution/npm/README.md": "88a86503907a7204abf34cc4eed5d8605ec8e8618960cb098c92b5e24939854b",
+    "distribution/npm/bin/forgeproof.mjs": "ac17c41e851b334b10b34a2e0b97415afbb6320a8f65e8d2b109e66966ef80a9",
+    "distribution/npm/package.json": "79aaa2d4a4096f0fd3531686d0b2280b1b81ccd3c141a4e9292a2b46e6fd2372",
+    "distribution/python/README.md": "6bd807f0da8ae3e3a1de6d831ff19b9d46d32e204e9331c13412f9c55cb1b3a3",
+    "distribution/python/fct_forgeproof.py": "5ab384ae2e3910d1bc7e8cbec6e5dc37d3fdf0098f1e5167fceeea7f7f6fdb04",
+    "distribution/python/pyproject.toml": "1a6a44f49b92eefe01f148eb1f0c9c4e53204174d16b9a10a052bab197f3aaeb",
+    "distribution/python/test_fct_forgeproof.py": "7048d8986f41b793cc51bd53897a04fa7c3c06e373ba89854c51dab96e94fddd",
+    "distribution/server.json": "1fa86868594b1137afe4b8585100cad069fdd52e967d9bd99dede083a5b0e9b6",
+    "distribution/space/README.md": "9ea7e79023c83aea3b3c7274b9421daaf516ca6584d8becf62553ba25c8e122d",
+    "distribution/space/check.mjs": "d009b14afbfdec1a0c56b81f25e61139378eab1cfeba3f3a4628f509182e2e60",
+    "distribution/space/stress.mjs": "b5cfad6ecdf88b254583f3033998989a22f1d9cb08ee21a5f2793b24ef8105b3",
+    "integrations/audit.mjs": "a5d99c77daf07fca7dc4e976da5b7718a79b0090c0574fab053aecc1fe251b07",
+    "integrations/doctor.mjs": "74491758e8ffd343e4473f09a0efb847a322c3a36101850c22c57a1a4e6368f6",
+    "integrations/federation.mjs": "13ef261b3dfd4a6a847c572c825da226b393ae925adf1b7082440ca7dc8e6ebf",
+    "integrations/known.mjs": "7f285657eacaecf2593b5b8392a47c96a0eeef549efc6fdc7fde82b40e483dd8",
+    "integrations/otel.mjs": "766d0a0ecf86dbab299e1e5bd300e639bc2276df6ac4e5c6b057144e67098aed",
+    "integrations/policy.mjs": "ee9da7ff6ec5e0a3fb98529c315fe6acf2e119e5205dab59114dc7be81c98c7a"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "@flyingcloudtech/forgeproof",
+  "version": "1.0.0",
+  "description": "FCT-ForgeProof audit and doctor tools",
+  "type": "module",
+  "bin": {
+    "forgeproof": "bin/forgeproof.mjs"
+  },
+  "files": [
+    "bin/forgeproof.mjs",
+    "integrations/audit.mjs",
+    "integrations/doctor.mjs",
+    "integrations/policy.mjs",
+    "integrations/known.mjs",
+    "integrations/otel.mjs",
+    "integrations/federation.mjs",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FlyingCloudTech/fct-forgeproof-distribution.git",
+    "directory": "npm"
+  },
+  "homepage": "https://forgeproof.flyingcloudtech.com/",
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fct-forgeproof": {
+      "type": "http",
+      "url": "https://forgeproof.flyingcloudtech.com/mcp"
+    }
+  }
+}

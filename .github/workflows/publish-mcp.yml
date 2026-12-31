@@ -1,0 +1,72 @@
+name: Publish MCP Registry metadata
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fct-forgeproof-mcp-registry
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'FlyingCloudTech/fct-forgeproof-distribution' && github.ref == 'refs/heads/main' && github.actor == 'bxrist'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.63
+      MCP_NAME: io.github.FlyingCloudTech/fct-forgeproof
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Validate scope and reject already published version
+        run: |
+          python3 - <<'PY'
+          import json, urllib.parse, urllib.request
+          m=json.load(open('server.json'))
+          assert m['name']=='io.github.FlyingCloudTech/fct-forgeproof' and m['version']=='1.0.0'
+          assert m['remotes']==[{'type':'streamable-http','url':'https://forgeproof.flyingcloudtech.com/mcp'}]
+          assert 'packages' not in m
+          q=urllib.parse.urlencode({'search':m['name']})
+          with urllib.request.urlopen('https://registry.modelcontextprotocol.io/v0.1/servers?'+q,timeout=20) as r:
+              servers=json.load(r)['servers']
+          assert not any(x.get('server',{}).get('name')==m['name'] and x.get('server',{}).get('version')==m['version'] for x in servers), 'Version already exists: reconcile before retrying'
+          print('Authorized namespace, exact remote, unpublished version verified')
+          PY
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: Download and verify publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          printf '%s  %s\n' f941fe70294f400d98705b584c889d68172409eca22b392cc1e0a59eaf2ae043 "$archive" | sha256sum -c -
+          printf '%s  %s\n' 8de51f9e05570575ab5fae24588137bf56ea2eb7faf9500172e1ef94889c1511 "$archive.sigstore.json" | sha256sum -c -
+          cosign verify-blob --bundle "$archive.sigstore.json" --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" --certificate-oidc-issuer "https://token.actions.githubusercontent.com" "$archive"
+          tar xzf "$archive" mcp-publisher
+      - name: Authenticate with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish exact reviewed manifest
+        run: ./mcp-publisher publish
+      - name: Public registry readback
+        run: |
+          python3 - <<'PY'
+          import json,time,urllib.parse,urllib.request
+          m=json.load(open('server.json'))
+          url='https://registry.modelcontextprotocol.io/v0.1/servers?'+urllib.parse.urlencode({'search':m['name']})
+          for i in range(6):
+              with urllib.request.urlopen(url,timeout=20) as r: entries=json.load(r)['servers']
+              for entry in entries:
+                  s=entry.get('server',{})
+                  if s.get('name')==m['name'] and s.get('version')==m['version']:
+                      assert s.get('remotes')==m['remotes']
+                      print(json.dumps({'registryPublished':True,'name':s['name'],'version':s['version'],'remotes':s['remotes']}))
+                      raise SystemExit(0)
+              if i<5:time.sleep(5)
+          raise SystemExit('Registry did not publicly confirm this version')
+          PY
