@@ -1,0 +1,55 @@
+name: Attest public distribution readback
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fct-forgeproof-distribution-readback
+  cancel-in-progress: false
+jobs:
+  verify-and-attest:
+    if: github.repository == 'FlyingCloudTech/fct-forgeproof-distribution' && github.ref == 'refs/heads/main' && github.actor == 'bxrist'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Read public release and compare pinned digests
+        run: |
+          set -euo pipefail
+          mkdir public-assets
+          python3 - <<'PY'
+          import hashlib, json, pathlib, urllib.request, urllib.parse
+          root='https://github.com/FlyingCloudTech/fct-forgeproof-distribution/releases/download/v1.0.0/'
+          api='https://api.github.com/repos/FlyingCloudTech/fct-forgeproof-distribution'
+          files={
+            'flyingcloudtech-forgeproof-1.0.0.tgz':'d336e0e0a6121c8facb01f26eaf5ea3c304e97f56947813999b664ba18b514d0',
+            'fct_forgeproof-1.0.0-py3-none-any.whl':'79568f6abfb9d1ab0013c88027d6fe953bf94fc9b68c86002050d7d631612f7d',
+            'fct_forgeproof-1.0.0.tar.gz':'b4f469a8edf5096035624bdf398c67a5dec7747e72bcbc81209c123521705ec0',
+            'SHA256SUMS':'341ebee3b16526e85844a071e7827fc8301bff9598c60ec0399903b1a8f28096'}
+          def get(url):
+              with urllib.request.urlopen(url,timeout=30) as r: return r.read(250000)
+          rel=json.loads(get(api+'/releases/tags/v1.0.0'))
+          assert not rel['draft'] and not rel['prerelease'] and rel['tag_name']=='v1.0.0'
+          assert {a['name']:a['digest'] for a in rel['assets']}=={name:'sha256:'+digest for name,digest in files.items()}
+          tag=json.loads(get(api+'/git/ref/tags/v1.0.0'))
+          assert tag['object']['sha']=='e2b8965489373bb818986ef23f84a0b861b306b1'
+          for name,digest in files.items():
+              data=get(root+name)
+              assert hashlib.sha256(data).hexdigest()==digest
+              pathlib.Path('public-assets',name).write_bytes(data)
+          q=urllib.parse.urlencode({'search':'io.github.FlyingCloudTech/fct-forgeproof'})
+          entries=json.loads(get('https://registry.modelcontextprotocol.io/v0.1/servers?'+q))['servers']
+          row=[x for x in entries if x['server']['name']=='io.github.FlyingCloudTech/fct-forgeproof' and x['server']['version']=='1.0.0']
+          assert len(row)==1 and row[0]['_meta']['io.modelcontextprotocol.registry/official']['status']=='active'
+          assert row[0]['server']['remotes']==[{'type':'streamable-http','url':'https://forgeproof.flyingcloudtech.com/mcp'}]
+          print('Public release asset bytes, GitHub digests, tag and active registry metadata match.')
+          PY
+      - name: Attest download verification (not build provenance)
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: 'public-assets/*'
+          predicate-type: 'https://forgeproof.flyingcloudtech.com/attestations/distribution-readback/v1'
+          predicate: '{"claim":"Public release asset download and SHA-256 verification, not build provenance","releaseTag":"v1.0.0","releaseSourceRevision":"e2b8965489373bb818986ef23f84a0b861b306b1","registryName":"io.github.FlyingCloudTech/fct-forgeproof","registryVersion":"1.0.0","registryStatus":"active","remote":"https://forgeproof.flyingcloudtech.com/mcp"}'
