@@ -15,6 +15,29 @@ The Python client retrieves receipts; retrieval is not cryptographic verificatio
 
 Licensing: Apache-2.0; see LICENSE and NOTICE. Publication in any package registry or marketplace must be checked with that registry. Public source and release assets are not marketplace listings.
 
+## Install the plugins directly
+
+Both plugins use the same read-only ForgeProof service. These commands install them directly from Flying Cloud Technology’s repository. Official directory reviews are separate.
+
+### Codex CLI
+
+```sh
+codex plugin marketplace add FlyingCloudTech/fct-forgeproof-distribution
+codex plugin add fct-forgeproof@flyingcloudtech
+```
+
+### Claude Code CLI
+
+```sh
+claude plugin install fct-forgeproof --marketplace FlyingCloudTech/fct-forgeproof-distribution
+```
+
+### Try either plugin
+
+```text
+Look up ForgeProof receipt 1017.
+```
+
 ## Publisher submission
 [Marketplace preparation and setup](marketplace/README.md), including a manual PyPI trusted-publisher workflow and read-only Grok Build / Cursor plugin configuration. Public registry listings must be confirmed by the individual publisher; this repository does not imply marketplace approval.
 
