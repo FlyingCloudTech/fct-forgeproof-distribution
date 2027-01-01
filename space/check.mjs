@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
 
+// The original is available in the monorepo. Public clones include only index.html.
 const source = new URL("../../client/public/first-proof.html", import.meta.url);
 const copy = new URL("./index.html", import.meta.url);
 assert(process.env.BROWSER, "Set BROWSER to a Chromium executable path");
-if (existsSync(copy)) assert(readFileSync(copy).equals(readFileSync(source)), "index.html differs from first-proof.html");
+if (existsSync(source)) assert(readFileSync(copy).equals(readFileSync(source)), "index.html differs from first-proof.html");
 
 const browser = await chromium.launch({ executablePath: process.env.BROWSER });
 try {
@@ -17,7 +18,7 @@ try {
     page.on("request", (r) => {
       if (/^(https?|wss?):/.test(r.url())) problems.push(`network request: ${r.url()}`);
     });
-    await page.goto(source.href);
+    await page.goto(copy.href);
     assert.match(await page.title(), /FCT-ForgeProof/);
     assert.doesNotMatch(await page.innerText("body"), /prototype/i);
     assert(await page.locator('footer a[href="https://forgeproof.flyingcloudtech.com/lookup?q=1017"]').count(), "footer lookup link missing");
