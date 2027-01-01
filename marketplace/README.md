@@ -33,6 +33,8 @@ Use the existing remote endpoint `https://forgeproof.flyingcloudtech.com/mcp`, t
 
 ## Direct Codex and Claude Code plugins
 
+[Watch the 84-second MCP walkthrough](FCT-ForgeProof-MCP-Walkthrough.mp4) (MP4, 1 MB). The replay shows five public MCP calls made by a Perplexity test client and the expected responses to three requests that should make no call. It covers receipt 1017, chain integrity and withheld file paths. It does not test automatic tool selection in ChatGPT or Claude.
+
 These are Flying Cloud Technology's repository-hosted read-only plugins, **not** approvals in the OpenAI or Anthropic directories. No directory submission, payment or developer-identity verification is implied.
 
 - Codex: `codex plugin marketplace add FlyingCloudTech/fct-forgeproof-distribution` (then choose FCT-ForgeProof in the local plugin manager).
