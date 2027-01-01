@@ -2,6 +2,16 @@
 
 Look up public FCT-ForgeProof receipts and check the public hash chain. The plugin connects to `https://forgeproof.flyingcloudtech.com/mcp`, which is read-only and needs no account or token.
 
+## Install
+
+In Claude Code 2.1.275 or later, enter this command at the interactive prompt.
+
+```text
+/plugin install fct-forgeproof --marketplace FlyingCloudTech/fct-forgeproof-distribution
+```
+
+This installs the read-only plugin directly from Flying Cloud Technology's repository.
+
 ## Tools
 
 - `forgeproof_lookup` returns one receipt by numeric ID or 64-character entry hash.
