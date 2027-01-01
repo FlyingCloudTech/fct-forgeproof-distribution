@@ -5,6 +5,8 @@ colorTo: gray
 sdk: static
 app_file: index.html
 pinned: false
+license: apache-2.0
+short_description: Check a real signed release record in your browser
 ---
 
 # FCT-ForgeProof First Proof Lab

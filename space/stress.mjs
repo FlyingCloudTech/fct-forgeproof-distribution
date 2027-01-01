@@ -1,9 +1,9 @@
-// Offline tamper test for client/public/first-proof.html.
-// Usage: BROWSER=/path/to/chromium node distribution/space/stress.mjs
+// Offline tamper test for the public copy, space/index.html.
+// From the distribution root, run BROWSER=/path/to/chromium node space/stress.mjs
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
-const target = new URL('../../client/public/first-proof.html', import.meta.url).href;
+const target = new URL('./index.html', import.meta.url).href;
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.BROWSER || undefined,
