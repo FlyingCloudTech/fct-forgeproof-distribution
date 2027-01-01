@@ -5,7 +5,7 @@ Flying Cloud Technology's public read-only verification integrations for ForgePr
 - Production: https://forgeproof.flyingcloudtech.com/
 - MCP endpoint: https://forgeproof.flyingcloudtech.com/mcp
 - First Proof Lab: https://forgeproof.flyingcloudtech.com/first-proof.html
-- GitHub Action: https://github.com/FlyingCloudTech/fct-forgeproof-verify
+- [FCT-ForgeProof Verify on GitHub Marketplace](https://github.com/marketplace/actions/fct-forgeproof-verify) checks a build artifact against a signed receipt, with [public source code](https://github.com/FlyingCloudTech/fct-forgeproof-verify).
 - MCP registry metadata: [server.json](server.json), GitHub organization namespace.
 - [MCP client configuration examples](clients/README.md)
 - [Node audit and doctor package](npm/README.md), [Python lookup package](python/README.md)
