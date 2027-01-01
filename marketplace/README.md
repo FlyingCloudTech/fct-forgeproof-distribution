@@ -49,4 +49,19 @@ python3 marketplace/build-openai-plugin.py --live
 The build checks local metadata, and the optional live run checks the two public MCP tools. It does not perform model-behavior evaluations, the provider's domain verification or tool scan, review, or approval. The linked corporate privacy policy, terms and support pages are existing public links; the [ForgeProof verification privacy notice](VERIFICATION-PRIVACY.md) explains the product-specific boundary. Corporate terms are not a new ForgeProof agreement; publisher acceptance of the terms URL is not established.
 
 ## GitHub Actions Marketplace
-The existing public verification Action is installable from its release/tag. Its separate Marketplace listing requires the owner to authorize Marketplace terms and complete the listing via the authenticated GitHub release form. Do not duplicate the existing release merely to imply a listing.
+
+[FCT-ForgeProof Verify](https://github.com/marketplace/actions/fct-forgeproof-verify) checks a build artifact against a public ForgeProof receipt. See the [v1.0.0 release notes](https://github.com/FlyingCloudTech/fct-forgeproof-verify/releases/tag/v1.0.0) for details.
+
+Add this step after your build creates the file. Use a runner that supports Node.js 24.
+
+```yaml
+- uses: FlyingCloudTech/fct-forgeproof-verify@0d5dc5761521641a8c5e053ed58dcc6ed0c5048b
+  with:
+    file: dist/artifact.zip
+    receipt-id: "123"
+    signer-spki-sha256: ${{ vars.FORGEPROOF_SIGNER_PIN }}
+```
+
+Replace the example path and receipt ID with your own. Set the `FORGEPROOF_SIGNER_PIN` configuration variable to the lowercase hex SHA-256 digest of the trusted signer's Ed25519 SPKI DER public key. Get that value through a trusted channel and never copy it from the receipt.
+
+The file stays on the runner. The lookup sends only the receipt ID. The action checks the file digest, entry hash and signature against your pinned key. It does not check earlier chain links or prove who wrote the file.
