@@ -1,0 +1,16 @@
+{
+  "name": "flyingcloudtech",
+  "owner": {
+    "name": "Flying Cloud Technology"
+  },
+  "metadata": {
+    "description": "Read-only FCT-ForgeProof receipt tools."
+  },
+  "plugins": [
+    {
+      "name": "fct-forgeproof",
+      "source": "./plugins/fct-forgeproof-claude",
+      "description": "Look up public FCT-ForgeProof receipts and check hash chain integrity with two read-only tools."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "flyingcloudtech",
+  "interface": {
+    "displayName": "Flying Cloud Technology"
+  },
+  "plugins": [
+    {
+      "name": "fct-forgeproof",
+      "source": {
+        "source": "local",
+        "path": "./plugins/fct-forgeproof"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

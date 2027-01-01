@@ -30,5 +30,21 @@ The public root [plugin manifest](../.cursor-plugin/plugin.json) and [MCP config
 ## ChatGPT / Claude
 Use the existing remote endpoint `https://forgeproof.flyingcloudtech.com/mcp`, title FCT-ForgeProof, website and public repository above. Describe receipt lookup separately from cryptographic audit; do not promise truth of model identity or geography. Complete verified developer identity/domain, app review and required metadata in the respective publisher portals. Claude directory submission requires an already-eligible paid plan; do not buy an upgrade for this release. Direct configuration remains available while external review is pending.
 
+
+## Direct Codex and Claude Code plugins
+
+These are Flying Cloud Technology's repository-hosted read-only plugins, **not** approvals in the OpenAI or Anthropic directories. No directory submission, payment or developer-identity verification is implied.
+
+- Codex: `codex plugin marketplace add FlyingCloudTech/fct-forgeproof-distribution` (then choose FCT-ForgeProof in the local plugin manager).
+- Claude Code: `claude plugin marketplace add FlyingCloudTech/fct-forgeproof-distribution`, then `claude plugin install fct-forgeproof@flyingcloudtech` on a supported existing client.
+
+The OpenAI submission ZIP can be reproduced without credentials:
+```sh
+python3 marketplace/build-openai-plugin.py
+python3 marketplace/build-openai-plugin.py --live
+```
+
+The build checks local metadata, and the optional live run checks the two public MCP tools. It does not perform model-behavior evaluations, the provider's domain verification or tool scan, review, or approval. The linked corporate privacy policy, terms and support pages are existing public links; the [ForgeProof verification privacy notice](VERIFICATION-PRIVACY.md) explains the product-specific boundary. Corporate terms are not a new ForgeProof agreement; publisher acceptance of the terms URL is not established.
+
 ## GitHub Actions Marketplace
 The existing public verification Action is installable from its release/tag. Its separate Marketplace listing requires the owner to authorize Marketplace terms and complete the listing via the authenticated GitHub release form. Do not duplicate the existing release merely to imply a listing.

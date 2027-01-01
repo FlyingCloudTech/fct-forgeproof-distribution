@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "fct-forgeproof": {
+      "url": "https://forgeproof.flyingcloudtech.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}

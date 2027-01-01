@@ -1,0 +1,26 @@
+{
+  "name": "fct-forgeproof",
+  "version": "1.0.0",
+  "description": "Look up public FCT-ForgeProof receipts and check hash chain integrity with two read-only tools.",
+  "author": {
+    "name": "Flying Cloud Technology",
+    "url": "https://www.flyingcloudtech.com/"
+  },
+  "homepage": "https://forgeproof.flyingcloudtech.com/",
+  "repository": "https://github.com/FlyingCloudTech/fct-forgeproof-distribution",
+  "license": "Apache-2.0",
+  "keywords": [
+    "provenance",
+    "attestation",
+    "verification",
+    "receipts",
+    "mcp"
+  ],
+  "mcpServers": {
+    "fct-forgeproof": {
+      "type": "http",
+      "url": "https://forgeproof.flyingcloudtech.com/mcp"
+    }
+  },
+  "privacyPolicyUrl": "https://www.flyingcloudtech.com/privacy-policy/"
+}
