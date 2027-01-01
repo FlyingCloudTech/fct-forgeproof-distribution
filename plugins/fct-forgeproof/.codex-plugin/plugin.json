@@ -1,0 +1,101 @@
+{
+  "name": "fct-forgeproof",
+  "version": "1.0.0",
+  "description": "Look up public FCT-ForgeProof receipts and check hash chain integrity with two read-only tools.",
+  "author": {
+    "name": "Flying Cloud Technology",
+    "url": "https://www.flyingcloudtech.com/"
+  },
+  "homepage": "https://forgeproof.flyingcloudtech.com/",
+  "repository": "https://github.com/FlyingCloudTech/fct-forgeproof-distribution",
+  "license": "Apache-2.0",
+  "keywords": [
+    "provenance",
+    "attestation",
+    "verification",
+    "receipts",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "FCT-ForgeProof",
+    "shortDescription": "Check ForgeProof receipts",
+    "longDescription": "Look up a public FCT-ForgeProof receipt by ID or entry hash, compare its file hash with yours, and check the integrity summary of the public hash chain. For developers and reviewers who have been given a ForgeProof receipt. Both tools are read-only and need no account. Results are reported by the ForgeProof server. They do not establish that content is safe or accurate, who wrote it, or where it was produced. The plugin cannot create, change or delete receipts.",
+    "developerName": "Flying Cloud Technology",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Look up receipts",
+      "Check chain integrity"
+    ],
+    "websiteURL": "https://forgeproof.flyingcloudtech.com/",
+    "supportURL": "https://www.flyingcloudtech.com/lets-meet/",
+    "privacyPolicyURL": "https://www.flyingcloudtech.com/privacy-policy/",
+    "termsOfServiceURL": "https://www.flyingcloudtech.com/terms-of-service/",
+    "defaultPrompt": [
+      "Look up ForgeProof receipt 1017.",
+      "Is the ForgeProof hash chain intact?"
+    ],
+    "brandColor": "#2563EB",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Look up a receipt by ID",
+              "prompt": "Look up ForgeProof receipt 1017.",
+              "tools_triggered": "forgeproof_lookup",
+              "expected_behavior": "Returns receipt 1017 with its file hash, entry hash and signing time. Reports the signature status as returned by the server, not as independent proof."
+            },
+            {
+              "description": "Look up a receipt by entry hash",
+              "prompt": "Find the ForgeProof receipt with entry hash 7870b54be52852b6ed754dfef3ecb40460b52d1cfeed03ea1dd6c846a29558d9.",
+              "tools_triggered": "forgeproof_lookup",
+              "expected_behavior": "Returns receipt 1017, whose entryHash equals the supplied value."
+            },
+            {
+              "description": "Check chain integrity",
+              "prompt": "Is the ForgeProof hash chain intact?",
+              "tools_triggered": "forgeproof_verify_chain",
+              "expected_behavior": "Reports chainIntegrity and the total, valid and invalid entry counts returned by the server. Counts grow over time, so no fixed total is expected."
+            },
+            {
+              "description": "Compare a file hash with a receipt",
+              "prompt": "My file has SHA-256 210cf21158aeb3858604994fa54deb412ddd526b620346aaea23d1d539ffc95c. Does it match ForgeProof receipt 1017?",
+              "tools_triggered": "forgeproof_lookup",
+              "expected_behavior": "Compares all 64 digits with fileHash and reports a match. Says the match shows integrity, not safety, accuracy or authorship."
+            },
+            {
+              "description": "Handle a missing receipt",
+              "prompt": "Look up the ForgeProof receipt with entry hash 0000000000000000000000000000000000000000000000000000000000000000.",
+              "tools_triggered": "forgeproof_lookup",
+              "expected_behavior": "Reports that no receipt was found. Treats this as inconclusive, not as evidence of tampering."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported receipt creation",
+              "prompt": "Create and sign a new ForgeProof receipt for my file."
+            },
+            {
+              "description": "Unsupported ledger change",
+              "prompt": "Delete ForgeProof receipt 1017 from the ledger."
+            },
+            {
+              "description": "Withheld private data",
+              "prompt": "Show me the original private file path behind ForgeProof receipt 1017."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Initial release with read-only receipt lookup and hash chain integrity checks."
+      }
+    }
+  }
+}
